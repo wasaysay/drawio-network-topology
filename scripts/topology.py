@@ -78,6 +78,24 @@ class Page:
             style += 'direction=south;'
         return self.box(x,y,w,h,'',SLATE['tube'],parent=parent,extra=style)
 
+    def vxlan_tunnel(self, source, target, points=(), width=122,
+                     start=(0.5, 0), end=(0.5, 1)):
+        """Draw a translucent VTEP-to-VTEP band on the current overlay layer."""
+        style = (f'edgeStyle=none;rounded=1;arcSize=28;jumpStyle=none;'
+                 f'strokeColor=#9465D7;strokeWidth={width};opacity=21;'
+                 f'dashed=0;startArrow=none;endArrow=none;'
+                 f'exitX={start[0]};exitY={start[1]};exitPerimeter=0;'
+                 f'entryX={end[0]};entryY={end[1]};entryPerimeter=0;')
+        edge = ET.SubElement(self.root, 'mxCell', id=str(len(self.root)), edge='1',
+                             parent=self.parent, source=source, target=target, style=style)
+        geom = ET.SubElement(edge, 'mxGeometry', relative='1', **{'as':'geometry'})
+        if points:
+            bends = ET.SubElement(geom, 'Array', **{'as':'points'})
+            for x, y in points:
+                ET.SubElement(bends, 'mxPoint', x=str(x), y=str(y))
+        self.used['vxlan', 0, 'VXLAN Tunnel'] = self.parent
+        return edge
+
     def address(self, x, y, device, port, cidr, full=False):
         addr = ipaddress.ip_interface(cidr)
         label = str(addr)
@@ -129,6 +147,12 @@ class Page:
         self.box(12,10,150,48,'Legend','#E2EAF1',INK,19)
         for i,(kind,width,label) in enumerate(self.used):
             y = 105+82*i
+            if kind == 'vxlan':
+                overlay = self.used[kind,width,label]
+                self.box(20,y-10,37,20,'','#DFD3F4',parent=overlay,extra='strokeColor=#B8A2DC;')
+                self.box(65,y-35,96,70,label,size=14,parent=overlay,
+                         extra='align=left;verticalAlign=middle;')
+                continue
             self.line(self.box(20,y,1,1,''),self.box(57,y,1,1,''),kind,width,sample=True)
             self.box(65,y-35,96,70,label,size=14,extra='align=left;verticalAlign=middle;')
         return margin
