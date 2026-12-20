@@ -2,6 +2,8 @@
 
 让 AI Agent 根据布线矩阵、设备清单或网络配置生成可编辑的 Draw.io 网络拓扑图。图内文字统一使用英文，保留原始设备名、接口名和配置标识。
 
+**示例数据声明**　仓库中的拓扑、主机名、接口、地址和连接关系均为虚拟示例。实际配置、客户数据和生成的图纸请保存在仓库外。发现敏感信息时请按 [安全报告指南](SECURITY.md) 私下反馈。
+
 ![Slate V2 Spine-Leaf 示例](assets/slate-v2.png)
 
 [打开可编辑示例](assets/slate-v2.drawio) · [绘图规范](references/topology.md) · [更新记录](CHANGELOG.md)
@@ -12,7 +14,7 @@
 
 > 使用 $drawio-network-topology 画一张示例图，包含 2 台 Spine、4 台 Leaf 和 4 台双归属服务器。Spine 与 Leaf 通过 100G 全互联，服务器使用双 25G LACP。生成可编辑的 .drawio 文件和 PNG 预览。
 
-使用实际布线矩阵时，提供 A/B 两端的设备名和端口。可选字段包括速率、线材、机柜、RU 和备注。建议把客户数据保存在仓库之外。
+使用实际布线矩阵时，提供 A/B 两端的设备名和端口。可选字段包括速率、线材、机柜、RU 和备注。
 
 > 使用 $drawio-network-topology 根据附件中的 Cabling Matrix 生成物理拓扑。生产与带外管理分两页。若端口重复占用或端点缺失，先列出行号和问题让我确认。
 
@@ -28,10 +30,10 @@
 Python 3 脚本仅依赖标准库。以下命令从仓库根目录运行。导出 PNG 需要安装 Draw.io 桌面版，并使终端能够调用 `drawio`。
 
 ```sh
-mkdir -p output
+mkdir -p ../drawio-demo-output
 python3 scripts/topology.py assets/slate-v2.drawio
-python3 scripts/topology.py --demo output/demo.drawio
-drawio -x -f png -o "$PWD/output/demo.png" "$PWD/output/demo.drawio"
+python3 scripts/topology.py --demo ../drawio-demo-output/demo.drawio
+drawio -x -f png -o "$PWD/../drawio-demo-output/demo.png" "$PWD/../drawio-demo-output/demo.drawio"
 ```
 
 [辅助脚本](scripts/topology.py) 提供图形、线型、图例和未压缩 XML 校验功能。布线矩阵由 Agent 读取并转换为图形。脚本校验对象引用和 IP 属性，实际接线仍需对照输入核验。
