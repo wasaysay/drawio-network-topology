@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Firewall</title>
+  <rect x="4" y="4" width="248" height="248" rx="49" fill="#C75146"/>
+  <path fill="#fff" d="M128 28Q162 49 208 56Q216 57 216 66V113Q216 185 133 228Q128 231 123 228Q40 185 40 113V66Q40 57 48 56Q94 49 128 28Z"/>
+  <path fill="#C75146" d="M128 47Q163 66 198 72V112Q198 173 128 210Q58 173 58 112V72Q93 66 128 47Z"/>
+  <path fill="none" stroke="#fff" stroke-width="13" d="M52 92H204M52 133H204M74 174H182M128 40V92M94 92V133M162 92V133M128 133V174"/>
+</svg>

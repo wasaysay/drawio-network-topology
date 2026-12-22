@@ -23,7 +23,7 @@ description: 根据用户提供的网络配置、Cabling Matrix（CSV 布线矩�
 
 ## 关键规则
 
-- 设备使用白底、浅灰蓝边框和内嵌 SVG。无线 AP 默认使用 [原创 AP 图标](assets/wireless-ap.svg)（`icon_style("ap")`）。DWDM 使用[通用光传输图标](assets/dwdm.svg)（`icon_style("dwdm")`）。Spine–Leaf 默认使用 Compact 居中圆形徽标（S、L、BL、SS），Core–Access 默认使用方案 D（Core 蓝色交换箭头、Access 青色箭头与端口）。按所在架构和实际角色调用 `icon_style`，其他设备按图标规范选择 Network Automation 图标。端口卡片全部放在设备内部，距边框至少 7 px，物理线接在端口朝外的一边。禁止用字符替代已有图标。
+- 设备使用白底、浅灰蓝边框和内嵌 SVG。防火墙默认使用[盾牌砖墙图标](assets/firewall.svg)（`icon_style("firewall")`）。无线 AP 默认使用 [原创 AP 图标](assets/wireless-ap.svg)（`icon_style("ap")`）。DWDM 使用[通用光传输图标](assets/dwdm.svg)（`icon_style("dwdm")`）。Spine–Leaf 默认使用 Compact 居中圆形徽标（S、L、BL、SS），Core–Access 默认使用方案 D（Core 蓝色交换箭头、Access 青色箭头与端口）。通用交换机复用 Core 图标，管理交换机使用 M 徽标。路由器与网关用圆形四向箭头，Console Server 用带终端窗口的交换机，服务器与机架服务器用双层机箱。按真实角色调用 `icon_style` 离线嵌入项目自带的原创 SVG。端口卡片全部放在设备内部，距边框至少 7 px，物理线接在端口朝外的一边。禁止用字符替代已有图标。
 - 所有物理线和对应图例统一 3 px 实线，带宽只用颜色区分，具体色值见拓扑规范。物理线无箭头，速率仅在图例展示。路由走向用单箭头虚线。已建立的协议会话用双箭头虚线，跨设备时直接连真实端点。OSPF 沿物理线平行偏移，基于 Loopback 的 BGP 采用独立正交走线。每台设备的同一 Loopback 只画一个接口，所有对应会话共用该端点。完整地址在设备内显示一次，端口只写接口名。参照 [分层互联样图](assets/layered-fabric.drawio)。没有相关需求不额外引入 EVPN、NVE。
 - 同一防火墙或 HA 对下接 **3 组及以上 Spine** 时，按组数计，一对算一组。加大层间距，使用分层圆角正交折线，垂直接入两端接口，交叉处用跨线桥。1–2 组保留原布局。详见拓扑规范的「多组 Spine 与防火墙上联」。
 - 跨站点 DWDM 互联默认在第一页画完整物理路径，从原有 Spine 端口经两端 DWDM 和逐芯暗纤接到对端 Spine。客户侧与暗纤独立分层，另附光传输详图。参见拓扑规范的「DWDM 跨站点互联」。

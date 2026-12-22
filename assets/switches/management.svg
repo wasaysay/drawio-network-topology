@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Management Switch</title>
+  <rect x="4" y="4" width="248" height="248" rx="49" fill="#516A93"/>
+  <path d="M40 92H216 M65 67L40 92L65 117 M191 67L216 92L191 117" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="92" r="45" fill="white"/>
+  <path transform="translate(128 92) scale(0.88) translate(-128 -92)" d="M105 114V70L128 98L151 70V114" fill="none" stroke="#516A93" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="white">
+    <rect x="40" y="164" width="31" height="36" rx="6"/>
+    <rect x="88" y="164" width="31" height="36" rx="6"/>
+    <rect x="137" y="164" width="31" height="36" rx="6"/>
+    <rect x="185" y="164" width="31" height="36" rx="6"/>
+  </g>
+</svg>

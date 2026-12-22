@@ -4,23 +4,28 @@ from pathlib import Path
 from base64 import b64encode
 
 def icon_style(role):
-    icons = {'router':'router_pool','gateway':'router_pool','switch':'switch_pool',
-             'leaf':'switch_pool','spine':'switch_pool','firewall':'firewall_mango',
-             'server':'server_pool','console':'server_pool','rack':'server_rack_pool'}
+    icons = {'router': 'router', 'gateway': 'router', 'server': 'server',
+             'console': 'console-server', 'console-server': 'console-server',
+             'rack': 'server', 'rack-server': 'server', 'server-rack': 'server'}
     assets = Path(__file__).resolve().parents[1] / 'assets'
     key = role.lower().replace('_', '-').replace(' ', '-')
     aliases = {'s': 'spine', 'l': 'leaf', 'bl': 'border-leaf', 'ss': 'super-spine',
                'borderleaf': 'border-leaf', 'superspine': 'super-spine',
-               'core-switch': 'core', 'access-switch': 'access'}
+               'core-switch': 'core', 'access-switch': 'access',
+               'switch': 'core', 'generic-switch': 'core',
+               'management-switch': 'management', 'mgmt-switch': 'management',
+               'mgmt': 'management'}
     key = aliases.get(key, key)
-    if key in ('spine', 'leaf', 'border-leaf', 'super-spine', 'core', 'access'):
+    if key in ('spine', 'leaf', 'border-leaf', 'super-spine', 'core', 'access', 'management'):
         path = assets / 'switches' / (key + '.svg')
+    elif key in ('fw', 'firewall'):
+        path = assets / 'firewall.svg'
     elif key == 'dwdm':
         path = assets / 'dwdm.svg'
     elif key in ('ap', 'wireless-ap', 'access-point', 'wireless-access-point'):
         path = assets / 'wireless-ap.svg'
     else:
-        path = assets / 'network-automation' / (icons[key] + '.svg')
+        path = assets / (icons[key] + '.svg')
     return 'shape=image;aspect=fixed;image=data:image/svg+xml,'+b64encode(path.read_bytes()).decode()+';'
 
 import ipaddress
