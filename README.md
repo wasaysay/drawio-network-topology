@@ -40,6 +40,6 @@ drawio -x -f png -o "$PWD/../drawio-demo-output/demo.png" "$PWD/../drawio-demo-o
 
 ## 许可
 
-项目原创代码和文档采用 [MIT License](LICENSE)。
+项目原创代码、文档及[无线 AP 默认图标](assets/wireless-ap.svg)采用 [MIT License](LICENSE)。
 
-SVG 图标来自 [Network Automation Icons](https://github.com/network-automation/networking-icons/tree/ad5d6e1b988495b1741950e9e8d6201b90224483)，由 Red Hat Ansible 提供。原始图标及其在示例中的副本沿用 [Apache License 2.0](assets/network-automation/LICENSE.md)。分发含图标的文件时请随附该许可。
+`assets/network-automation/` 下的 SVG 图标来自 [Network Automation Icons](https://github.com/network-automation/networking-icons/tree/ad5d6e1b988495b1741950e9e8d6201b90224483)，由 Red Hat Ansible 提供。原始图标及其在示例中的副本沿用 [Apache License 2.0](assets/network-automation/LICENSE.md)。分发含图标的文件时请随附该许可。

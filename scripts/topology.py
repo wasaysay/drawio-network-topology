@@ -7,7 +7,11 @@ def icon_style(role):
     icons = {'router':'router_pool','gateway':'router_pool','switch':'switch_pool',
              'leaf':'switch_pool','spine':'switch_pool','firewall':'firewall_mango',
              'server':'server_pool','console':'server_pool','rack':'server_rack_pool'}
-    path = Path(__file__).resolve().parents[1]/'assets'/'network-automation'/(icons[role]+'.svg')
+    assets = Path(__file__).resolve().parents[1] / 'assets'
+    if role.lower().replace('_', '-').replace(' ', '-') in ('ap', 'wireless-ap', 'access-point', 'wireless-access-point'):
+        path = assets / 'wireless-ap.svg'
+    else:
+        path = assets / 'network-automation' / (icons[role] + '.svg')
     return 'shape=image;aspect=fixed;image=data:image/svg+xml,'+b64encode(path.read_bytes()).decode()+';'
 
 import ipaddress

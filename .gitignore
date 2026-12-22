@@ -53,6 +53,7 @@ __pycache__/
 *.drawio~
 *.svg
 !assets/network-automation/*.svg
+!assets/wireless-ap.svg
 *.jpg
 *.jpeg
 *.tar.gz

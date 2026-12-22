@@ -16,7 +16,9 @@
 
 ### 图标资源
 
-使用 assets/network-automation/ 下的原始 SVG，来源 [Network Automation Icons](https://github.com/network-automation/networking-icons)（ad5d6e1，Apache 2.0，分发时附同目录 LICENSE.md）。通过 scripts/topology.py 的 icon_style(role) 生成内嵌样式，无外部依赖。router_pool 用于路由器和网关，switch_pool 用于 Leaf、Spine 和管理交换机，firewall_mango 用于防火墙，server_pool 用于服务器和 Console Server，server_rack_pool 用于机架设备。图标只表示类型，具体角色另写文字。
+无线接入点（AP）跨厂商统一使用 [wireless-ap.svg](../assets/wireless-ap.svg)，调用 `icon_style("ap")` 离线嵌入。单台 AP 和按楼层分组的 AP 都使用该图标。厂商、型号和数量按已知数据另作标注。此原创图标采用项目 MIT 许可。
+
+其他设备使用 assets/network-automation/ 下的原始 SVG，来源 [Network Automation Icons](https://github.com/network-automation/networking-icons)（ad5d6e1，Apache 2.0，分发时附同目录 LICENSE.md）。通过 scripts/topology.py 的 icon_style(role) 生成内嵌样式，无外部依赖。router_pool 用于路由器和网关，switch_pool 用于 Leaf、Spine 和管理交换机，firewall_mango 用于防火墙，server_pool 用于服务器和 Console Server，server_rack_pool 用于机架设备。图标只表示类型，具体角色另写文字。
 
 ### 物理链路与布线矩阵
 

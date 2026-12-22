@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 新增通用无线 AP 默认矢量图标，支持通过 `icon_style("ap")` 离线嵌入。
+
 - 增加隐私保护规则、虚拟数据声明和私密安全报告入口。
 
 - 整理首个可独立安装的 Draw.io 网络拓扑 Skill，附英文 Spine-Leaf 示例和预览。
