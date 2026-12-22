@@ -18,6 +18,8 @@
 
 无线接入点（AP）跨厂商统一使用 [wireless-ap.svg](../assets/wireless-ap.svg)，调用 `icon_style("ap")` 离线嵌入。单台 AP 和按楼层分组的 AP 都使用该图标。厂商、型号和数量按已知数据另作标注。此原创图标采用项目 MIT 许可。
 
+DWDM 使用项目原创的 [dwdm.svg](../assets/dwdm.svg)，按 MIT 许可分发。用 `icon_style("dwdm")` 离线嵌入蓝底白色光波复用图标。图标不带厂商字样，卡片显示设备名及 Optical Transport 角色。
+
 其他设备使用 assets/network-automation/ 下的原始 SVG，来源 [Network Automation Icons](https://github.com/network-automation/networking-icons)（ad5d6e1，Apache 2.0，分发时附同目录 LICENSE.md）。通过 scripts/topology.py 的 icon_style(role) 生成内嵌样式，无外部依赖。router_pool 用于路由器和网关，switch_pool 用于 Leaf、Spine 和管理交换机，firewall_mango 用于防火墙，server_pool 用于服务器和 Console Server，server_rack_pool 用于机架设备。图标只表示类型，具体角色另写文字。
 
 ### 物理链路与布线矩阵
@@ -133,6 +135,14 @@ HA 物理线路逐条用实线连接两端接口，独立于业务 VSYS。示例
 - 同一 Spine 同时面对 Border Leaf 和 Compute Leaf 时，可将 Lo0 放在设备中央，向上、向下分别连接两组邻居。显示已知的 VRF、Area、AS 和 RR 角色，共同属性可集中标注。
 - 验收时分别查看物理底图、OSPF、BGP、双层和全层。对照输入检查每个端点的会话数、真实绑定、地址去重与线条遮挡。示例的每台 Spine 有六个 peer，仅用于演示。
 
+
+## DWDM 跨站点互联
+
+1. **同页全景。** 第一页从上到下排列本站网络、本站 DWDM、Dark Fiber、对端 DWDM 和对端网络。复用全景中已有的 Spine，保留防火墙、接入、终端和原有逻辑图层。从实际参与互联的 Spine 增设独立端口引线，避开接入卡片与标签。第二页放大互联区，沿用相同设备名、位置顺序、路径和纤对标识。原有路由等详情页顺延并更新页码引用。
+2. **客户侧。** 两端分别按输入的端口映射连接本站 Spine 和本站 DWDM。双接时每台 Spine 各画一条到 A、B 的独立实线。DWDM 的 Client 端口朝向本站设备，Line 端口朝向暗纤。卡片内的端口按对端顺序排列，绑定端点并垂直入线，采用分行圆角正交线和跨线桥。不要将双接合并为 Y 形聚合。缺失的端口编号和速率标 TBD，可用对端名辅助定位。端点分配不明时先确认。
+3. **线路侧。** 每对跨站 DWDM 上下对齐，多条路径左右并排。A、B 路径分别用浅蓝 #E6EFFA 和浅青 #DFF3EF 背景连接对应 Line 端口区域，居中标注路径、纤对数与芯数。每对双芯暗纤画两条平行的 3 px 无箭头实线，分别绑定两端纤芯卡片。每对只标一次 Pair A1、Pair A2 等标识。无实际编号时用 1a、1b 等图内代号，并在图例说明。路径颜色仅区分分组，不代表带宽或已验证的物理路由隔离。
+4. **分层。** 客户侧连线使用 DWDM client links，暗纤使用 Dark fiber pairs，两者独立开关。路径底色、纤对标注与暗纤同步隐藏，设备与端口保持可见。左侧图例用单线表示客户侧连接、双线表示一对暗纤。线路按统一带宽色表绘制，未知速率使用灰色。
+5. **验收。** 按站点分别核对每台 Spine 的对端和客户侧线数，再按路径核对每一芯的两端。若两端分别有 N、M 台 Spine 各双接两台本地 DWDM，客户侧共 2 × (N + M) 条连接。若两条光路各有两对双芯暗纤，合计 4 对、8 芯。数量以输入为准，不推断波长、保护机制、端到端业务映射或路由邻接。对照全景和详图，检查每条路径连续、无重复设备、无裁切。
 
 ## VXLAN Tunnel
 

@@ -8,7 +8,10 @@ def icon_style(role):
              'leaf':'switch_pool','spine':'switch_pool','firewall':'firewall_mango',
              'server':'server_pool','console':'server_pool','rack':'server_rack_pool'}
     assets = Path(__file__).resolve().parents[1] / 'assets'
-    if role.lower().replace('_', '-').replace(' ', '-') in ('ap', 'wireless-ap', 'access-point', 'wireless-access-point'):
+    key = role.lower().replace('_', '-').replace(' ', '-')
+    if key == 'dwdm':
+        path = assets / 'dwdm.svg'
+    elif key in ('ap', 'wireless-ap', 'access-point', 'wireless-access-point'):
         path = assets / 'wireless-ap.svg'
     else:
         path = assets / 'network-automation' / (icons[role] + '.svg')

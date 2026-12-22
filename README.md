@@ -14,6 +14,8 @@
 
 > 使用 $drawio-network-topology 画一张示例图，包含 2 台 Spine、4 台 Leaf 和 4 台双归属服务器。Spine 与 Leaf 通过 100G 全互联，服务器使用双 25G LACP。生成可编辑的 .drawio 文件和 PNG 预览。
 
+跨站点互联可提供两侧 Spine 与 DWDM 的端口映射、DWDM 配对及各路径的暗纤对数。默认输出同页物理全景和光传输详图。
+
 使用实际布线矩阵时，提供 A/B 两端的设备名和端口。可选字段包括速率、线材、机柜、RU 和备注。
 
 > 使用 $drawio-network-topology 根据附件中的 Cabling Matrix 生成物理拓扑。生产与带外管理分两页。若端口重复占用或端点缺失，先列出行号和问题让我确认。
@@ -40,6 +42,6 @@ drawio -x -f png -o "$PWD/../drawio-demo-output/demo.png" "$PWD/../drawio-demo-o
 
 ## 许可
 
-项目原创代码、文档及[无线 AP 默认图标](assets/wireless-ap.svg)采用 [MIT License](LICENSE)。
+项目原创代码、文档、[无线 AP 默认图标](assets/wireless-ap.svg)及 [DWDM 图标](assets/dwdm.svg)采用 [MIT License](LICENSE)。
 
 `assets/network-automation/` 下的 SVG 图标来自 [Network Automation Icons](https://github.com/network-automation/networking-icons/tree/ad5d6e1b988495b1741950e9e8d6201b90224483)，由 Red Hat Ansible 提供。原始图标及其在示例中的副本沿用 [Apache License 2.0](assets/network-automation/LICENSE.md)。分发含图标的文件时请随附该许可。

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">DWDM optical multiplexer</title>
+  <rect x="4" y="4" width="248" height="248" rx="49" fill="#3166AF"/>
+  <g fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round">
+    <path d="M32 76 C46 37 60 115 74 76 Q80 64 101 76"/>
+    <path d="M32 128 C46 89 60 167 74 128 Q80 116 101 128"/>
+    <path d="M32 180 C46 141 60 219 74 180 Q80 168 101 180"/>
+    <path d="M164 128 H222" stroke-width="16"/>
+  </g>
+  <path d="M102 43 Q102 35 110 39 L167 73 Q172 76 172 82 V174 Q172 180 167 183 L110 217 Q102 221 102 213 Z" fill="#fff"/>
+  <path d="M128 91 V165" stroke="#3166AF" stroke-width="12" stroke-linecap="round"/>
+</svg>
