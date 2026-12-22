@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 新增 Compact 系列 Spine、Leaf、Border Leaf、Super Spine 和方案 D 的 Core、Access 默认图标，更新两份可编辑 Fabric 示例。
+
 - 新增离线 DWDM 图标和跨站点互联规范，涵盖同页全景、光传输详图、客户侧双接和逐芯暗纤。
 
 - 同一防火墙或 HA 对下接 3 组及以上 Spine 时，默认加大层间距并采用分层正交走线，垂直接入端口。

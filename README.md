@@ -8,6 +8,8 @@
 
 [打开可编辑示例](assets/slate-v2.drawio) · [绘图规范](references/topology.md) · [更新记录](CHANGELOG.md)
 
+Spine–Leaf 默认使用 Compact 居中徽标（S、L、BL、SS），Core–Access 默认使用方案 D（蓝色 Core、青绿色 Access）。[查看角色和调用方法](references/topology.md#图标资源)。
+
 ## 使用方法
 
 将整个仓库目录放在 `~/.codex/skills/drawio-network-topology/` 下，确保 [SKILL.md](SKILL.md) 位于该目录的第一层。打开新的 Codex 会话，试试下面的请求。
@@ -42,6 +44,6 @@ drawio -x -f png -o "$PWD/../drawio-demo-output/demo.png" "$PWD/../drawio-demo-o
 
 ## 许可
 
-项目原创代码、文档、[无线 AP 默认图标](assets/wireless-ap.svg)及 [DWDM 图标](assets/dwdm.svg)采用 [MIT License](LICENSE)。
+项目原创代码、文档、[交换机角色图标](assets/switches/)、[无线 AP 默认图标](assets/wireless-ap.svg)及 [DWDM 图标](assets/dwdm.svg)采用 [MIT License](LICENSE)。
 
 `assets/network-automation/` 下的 SVG 图标来自 [Network Automation Icons](https://github.com/network-automation/networking-icons/tree/ad5d6e1b988495b1741950e9e8d6201b90224483)，由 Red Hat Ansible 提供。原始图标及其在示例中的副本沿用 [Apache License 2.0](assets/network-automation/LICENSE.md)。分发含图标的文件时请随附该许可。

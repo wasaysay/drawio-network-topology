@@ -16,11 +16,24 @@
 
 ### 图标资源
 
+按每个网络区域的架构选择交换机角色，图例、全景与详图保持一致。以下六款原创 SVG 位于 [assets/switches](../assets/switches/)，按 MIT 许可分发，默认设备卡片 64 px、图例 32 px。Compact 使用矢量字母，白色圆圈居中，半径为 256 单位画布上的 49 单位。方案 D 无字母徽标。
+
+| 架构 | 角色 | 调用 | 图形 |
+| --- | --- | --- | --- |
+| Spine–Leaf | Spine | `icon_style("spine")` | Compact 深蓝 S |
+| Spine–Leaf | Leaf | `icon_style("leaf")` | Compact 青绿 L |
+| Spine–Leaf | Border Leaf | `icon_style("border-leaf")` | Compact 青绿 BL |
+| Spine–Leaf | Super Spine | `icon_style("super-spine")` | Compact 深蓝 SS |
+| Core–Access | Core | `icon_style("core")` | D 深蓝交换箭头和横线 |
+| Core–Access | Access | `icon_style("access")` | D 青绿双向箭头和四个端口 |
+
+混合架构按实际角色逐台选择。Fabric 中承担接入功能的 Leaf 仍用 L。只有明确为 Border Leaf 或 Super Spine 时才用 BL 或 SS。保留原始主机名，不能只凭设备位置或名称缩写推断角色。旧图按用户指定范围更新。
+
 无线接入点（AP）跨厂商统一使用 [wireless-ap.svg](../assets/wireless-ap.svg)，调用 `icon_style("ap")` 离线嵌入。单台 AP 和按楼层分组的 AP 都使用该图标。厂商、型号和数量按已知数据另作标注。此原创图标采用项目 MIT 许可。
 
 DWDM 使用项目原创的 [dwdm.svg](../assets/dwdm.svg)，按 MIT 许可分发。用 `icon_style("dwdm")` 离线嵌入蓝底白色光波复用图标。图标不带厂商字样，卡片显示设备名及 Optical Transport 角色。
 
-其他设备使用 assets/network-automation/ 下的原始 SVG，来源 [Network Automation Icons](https://github.com/network-automation/networking-icons)（ad5d6e1，Apache 2.0，分发时附同目录 LICENSE.md）。通过 scripts/topology.py 的 icon_style(role) 生成内嵌样式，无外部依赖。router_pool 用于路由器和网关，switch_pool 用于 Leaf、Spine 和管理交换机，firewall_mango 用于防火墙，server_pool 用于服务器和 Console Server，server_rack_pool 用于机架设备。图标只表示类型，具体角色另写文字。
+其他设备使用 assets/network-automation/ 下的原始 SVG，来源 [Network Automation Icons](https://github.com/network-automation/networking-icons)（ad5d6e1，Apache 2.0，分发时附同目录 LICENSE.md）。通过 scripts/topology.py 的 icon_style(role) 生成内嵌样式，无外部依赖。router_pool 用于路由器和网关，switch_pool 用于角色未知的通用交换机和管理交换机，firewall_mango 用于防火墙，server_pool 用于服务器和 Console Server，server_rack_pool 用于机架设备。图标只表示类型，具体角色另写文字。
 
 ### 物理链路与布线矩阵
 

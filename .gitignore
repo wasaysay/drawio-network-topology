@@ -55,6 +55,7 @@ __pycache__/
 !assets/network-automation/*.svg
 !assets/wireless-ap.svg
 !assets/dwdm.svg
+!assets/switches/*.svg
 *.jpg
 *.jpeg
 *.tar.gz

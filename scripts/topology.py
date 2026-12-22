@@ -9,12 +9,18 @@ def icon_style(role):
              'server':'server_pool','console':'server_pool','rack':'server_rack_pool'}
     assets = Path(__file__).resolve().parents[1] / 'assets'
     key = role.lower().replace('_', '-').replace(' ', '-')
-    if key == 'dwdm':
+    aliases = {'s': 'spine', 'l': 'leaf', 'bl': 'border-leaf', 'ss': 'super-spine',
+               'borderleaf': 'border-leaf', 'superspine': 'super-spine',
+               'core-switch': 'core', 'access-switch': 'access'}
+    key = aliases.get(key, key)
+    if key in ('spine', 'leaf', 'border-leaf', 'super-spine', 'core', 'access'):
+        path = assets / 'switches' / (key + '.svg')
+    elif key == 'dwdm':
         path = assets / 'dwdm.svg'
     elif key in ('ap', 'wireless-ap', 'access-point', 'wireless-access-point'):
         path = assets / 'wireless-ap.svg'
     else:
-        path = assets / 'network-automation' / (icons[role] + '.svg')
+        path = assets / 'network-automation' / (icons[key] + '.svg')
     return 'shape=image;aspect=fixed;image=data:image/svg+xml,'+b64encode(path.read_bytes()).decode()+';'
 
 import ipaddress
