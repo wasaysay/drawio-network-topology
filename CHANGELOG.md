@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 增加双侧 Spine 和 MLAG 模板，记录设备居中、H 形背景、接入侧聚合标注、图层和验收规则。
+
 - 全部设备图标改为项目自带的原创 SVG。新增管理交换机、路由器、服务器、Console Server 和防火墙图标，同步更新可编辑模板。
 
 - 新增 Compact 系列 Spine、Leaf、Border Leaf、Super Spine 和方案 D 的 Core、Access 默认图标，更新两份可编辑 Fabric 示例。

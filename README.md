@@ -10,6 +10,8 @@
 
 Spine–Leaf 默认使用 Compact 居中徽标（S、L、BL、SS），Core–Access 默认使用方案 D（蓝色 Core、青绿色 Access）。[查看角色和调用方法](references/topology.md#图标资源)。
 
+双侧 Spine 示例适合大量 Leaf 或 Access 双归属场景。可查看[独立双上联](assets/dual-sided-spines.drawio)和[中央 MLAG 互联](assets/dual-sided-mlag.drawio)两种布局。详见[布局规范与验收](references/topology.md#双侧-spine-布局)。
+
 ## 使用方法
 
 将整个仓库目录放在 `~/.codex/skills/drawio-network-topology/` 下，确保 [SKILL.md](SKILL.md) 位于该目录的第一层。打开新的 Codex 会话，试试下面的请求。

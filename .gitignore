@@ -26,6 +26,8 @@ __pycache__/
 *.pdf
 !assets/slate-v2.drawio
 !assets/layered-fabric.drawio
+!assets/dual-sided-mlag.drawio
+!assets/dual-sided-spines.drawio
 !assets/slate-v2.png
 *.bkp
 *.dtmp
